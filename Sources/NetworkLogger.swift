@@ -8,7 +8,7 @@ struct NetworkLogger {
     static func logRequest(_ request: URLRequest, isDebug: Bool) {
         guard isDebug else { return }
         print("[NetworkLogger]-----------------------------------✅ ➡️ REQUEST ➡️ ✅------------------------------------")
-        print("[NetworkLogger] METHOD:", "\(request.httpMethod)," ?? ",", "URL:", request.url?.absoluteString ?? "")
+        print("[NetworkLogger] METHOD:", "\(String(describing: request.httpMethod)),", "URL:", request.url?.absoluteString ?? "nil")
         
         if let headers = request.allHTTPHeaderFields {
             print("[NetworkLogger] HEADERS:", headers)

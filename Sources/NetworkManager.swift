@@ -46,15 +46,8 @@ public actor NetworkManager {
             throw NetworkError.invalidResponse
         }
         
-        switch httpResponse.statusCode {
-        case 200...299:
-            return
-        case 404:
-            throw NetworkError.notFound
-        case 500:
-            throw NetworkError.internalServerError
-        default:
-            throw NetworkError.unknownError(statusCode: httpResponse.statusCode)
+        guard 200...299 ~= httpResponse.statusCode else {
+            throw HTTPError(statusCode: httpResponse.statusCode, rawBody: data ?? Data())
         }
     }
     
